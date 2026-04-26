@@ -19,7 +19,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
       
-      - name: Upload beta.apk to release
+      - name: Upload files k.apk to release
+        run: |
+          TAG_NAME="${{ github.event.release.tag_name || github.event.inputs.tag }}"
+          if [ -z "$TAG_NAME" ]; then
+            echo "Error: No tag name provided"
+            exit 1
+          fi
+          gh release upload "$TAG_NAME" k.apk --clobber
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload files beta.apk to release
         run: |
           TAG_NAME="${{ github.event.release.tag_name || github.event.inputs.tag }}"
           if [ -z "$TAG_NAME" ]; then
